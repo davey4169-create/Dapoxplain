@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Dapoxplain Housing Services</title>
+    <meta
+      name="description"
+      content="Manage Dapoxplain Housing Services projects from a browser-based admin dashboard."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div data-site-header></div>
+
+    <main>
+      <section class="subhero">
+        <div class="container subhero__shell">
+          <div>
+            <p class="section-tag">Admin Dashboard</p>
+            <h1>Manage the website project portfolio.</h1>
+            <p class="hero-copy">
+              Add new projects, edit existing listings, remove old ones, and
+              instantly update the public website from this dashboard.
+            </p>
+            <div class="subhero-meta">
+              <div class="subhero-stat">
+                <strong data-project-count>13</strong>
+                <span>Projects currently in the portfolio</span>
+              </div>
+              <div class="subhero-stat">
+                <strong>Browser Save</strong>
+                <span>Changes are stored in this browser for the local site</span>
+              </div>
+            </div>
+          </div>
+          <aside class="info-card">
+            <p class="section-tag">How It Works</p>
+            <h2>Project changes update the public pages automatically.</h2>
+            <ul class="amenity-list">
+              <li>Add a new project with the form on the right.</li>
+              <li>Edit or remove any current listing from the project list.</li>
+              <li>Use image paths from the existing asset library or your own file paths.</li>
+              <li>Reset back to the original default portfolio at any time.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--compact">
+        <div class="container admin-stats">
+          <article class="stat-card">
+            <strong data-project-count>13</strong>
+            <span>Total projects</span>
+          </article>
+          <article class="stat-card">
+            <strong data-city-count>02</strong>
+            <span>Cities represented in the portfolio</span>
+          </article>
+          <article class="stat-card">
+            <strong>Live Sync</strong>
+            <span>The homepage, projects page, and detail pages read from these saved changes.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container admin-layout">
+          <section class="admin-panel">
+            <div class="admin-toolbar">
+              <div>
+                <p class="section-tag">Project List</p>
+                <h2>Current projects</h2>
+              </div>
+              <div class="admin-project-actions">
+                <button class="button button--ghost" type="button" data-new-project>New Project</button>
+                <button class="button button--danger" type="button" data-reset-defaults>Reset Defaults</button>
+                <button class="button button--ghost" type="button" data-logout>Log Out</button>
+              </div>
+            </div>
+            <div class="admin-project-list" data-project-list></div>
+            <p class="admin-note" data-admin-note></p>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-form-header">
+              <div>
+                <p class="section-tag">Editor</p>
+                <h2 data-form-heading>Create or update a project</h2>
+              </div>
+              <a class="admin-preview-link" href="projects.html" target="_blank" rel="noreferrer">Open Public Projects Page</a>
+            </div>
+
+            <form data-admin-form>
+              <input type="hidden" name="project_id" value="" />
+              <input type="hidden" name="edit_index" value="" />
+              <div class="admin-form-grid">
+                <div class="field">
+                  <label for="admin-name">Project Name</label>
+                  <input id="admin-name" type="text" name="name" required />
+                </div>
+                <div class="field">
+                  <label for="admin-slug">Slug</label>
+                  <input id="admin-slug" type="text" name="slug" />
+                  <p class="field__hint">Leave blank to generate automatically from the project name.</p>
+                </div>
+                <div class="field">
+                  <label for="admin-city">City</label>
+                  <input id="admin-city" type="text" name="city" list="city-options" />
+                  <datalist id="city-options">
+                    <option value="Lagos"></option>
+                    <option value="Abuja"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="admin-location">Location</label>
+                  <input id="admin-location" type="text" name="location" />
+                </div>
+                <div class="field">
+                  <label for="admin-price">Price</label>
+                  <input id="admin-price" type="text" name="price" />
+                </div>
+                <div class="field">
+                  <label for="admin-status">Status</label>
+                  <input id="admin-status" type="text" name="status" />
+                </div>
+                <div class="field">
+                  <label for="admin-badge">Badge</label>
+                  <input id="admin-badge" type="text" name="badge" />
+                </div>
+                <div class="field">
+                  <label for="admin-theme">Theme</label>
+                  <select id="admin-theme" name="theme">
+                    <option value="coast">Coast</option>
+                    <option value="grid">Grid</option>
+                    <option value="horizon">Horizon</option>
+                    <option value="tower">Tower</option>
+                    <option value="garden">Garden</option>
+                    <option value="ridge">Ridge</option>
+                    <option value="villa">Villa</option>
+                    <option value="loft">Loft</option>
+                    <option value="exchange">Exchange</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-image">Image Path</label>
+                  <input id="admin-image" type="text" name="imagePath" list="image-options" />
+                  <datalist id="image-options"></datalist>
+                  <p class="field__hint">Use a local site image path like `assets/site-images/exterior-01.jpg` or any other valid image path.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-image-upload">Upload New Image</label>
+                  <input id="admin-image-upload" type="file" name="imageUpload" accept="image/*" />
+                  <div class="admin-project-actions">
+                    <button class="button button--ghost" type="button" data-upload-image>Upload Image</button>
+                    <span class="admin-mini-pill" data-upload-path>Use an existing path or upload a new image</span>
+                  </div>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-summary">Summary</label>
+                  <textarea id="admin-summary" name="summary"></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-description">Description</label>
+                  <textarea id="admin-description" name="description"></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-metrics">Metrics</label>
+                  <textarea id="admin-metrics" name="metrics" placeholder="Apartment Units | 60&#10;Blocks | 3&#10;Land Size | 2,450 sqm&#10;Delivery | Q2 2027"></textarea>
+                  <p class="field__hint">One metric per line in the format `Label | Value`.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-amenities">Amenities</label>
+                  <textarea id="admin-amenities" name="amenities" placeholder="Swimming pool&#10;Gym&#10;Controlled access"></textarea>
+                  <p class="field__hint">One amenity per line.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-highlights">Highlights</label>
+                  <textarea id="admin-highlights" name="highlights" placeholder="Investor Ready | Designed for strong rental demand.&#10;Prime Location | Close to key business routes."></textarea>
+                  <p class="field__hint">One highlight per line in the format `Title | Text`.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="admin-units">Unit Schedule</label>
+                  <textarea id="admin-units" name="units" placeholder="1 Bedroom Apartment | N82,000,000 | Available | 1&#10;2 Bedroom Apartment | N124,000,000 | Available | 2"></textarea>
+                  <p class="field__hint">One unit per line in the format `Type | Price | Status | Bedrooms`.</p>
+                </div>
+              </div>
+
+              <div class="admin-form-actions">
+                <button class="button button--solid" type="submit">Save Project</button>
+                <button class="button button--ghost" type="button" data-clear-form>Clear Form</button>
+                <button class="button button--danger" type="button" data-delete-current>Delete Current</button>
+                <a class="admin-preview-link" href="#" data-preview-project target="_blank" rel="noreferrer">Preview Project Page</a>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="section section--compact">
+        <div class="container">
+          <section class="admin-panel admin-account-panel">
+            <div class="admin-form-header">
+              <div>
+                <p class="section-tag">Account Settings</p>
+                <h2>Manage admin email, password, and secure sign-out.</h2>
+              </div>
+              <span class="admin-mini-pill">Verification codes expire after 15 minutes</span>
+            </div>
+
+            <div class="admin-account-grid">
+              <aside class="admin-account-card admin-account-card--summary">
+                <p class="section-tag">Profile</p>
+                <h3>Security details for this admin account.</h3>
+                <div class="admin-account-summary">
+                  <div class="admin-account-pill">
+                    <span class="admin-account-label">Username</span>
+                    <strong data-account-username>admin</strong>
+                  </div>
+                  <div class="admin-account-pill">
+                    <span class="admin-account-label">Verification Email</span>
+                    <strong data-account-email>davidadebiodun4169@gmail.com</strong>
+                  </div>
+                </div>
+                <p class="field__hint">
+                  Password changes and email changes must be approved with a
+                  verification code sent to the current admin email.
+                </p>
+                <p class="admin-note" data-account-status></p>
+                <div class="admin-project-actions">
+                  <button class="button button--ghost" type="button" data-logout>
+                    Log Out
+                  </button>
+                </div>
+              </aside>
+
+              <div class="admin-account-stack">
+                <article class="admin-account-card">
+                  <p class="section-tag">Change Password</p>
+                  <h3>Protect access with email-approved updates.</h3>
+                  <form data-password-request-form>
+                    <div class="admin-form-grid">
+                      <div class="field field--full">
+                        <label for="account-current-password">Current Password</label>
+                        <div class="password-field">
+                          <input
+                            id="account-current-password"
+                            type="password"
+                            name="currentPassword"
+                            autocomplete="current-password"
+                            required
+                          />
+                          <button
+                            class="password-toggle"
+                            type="button"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            data-password-toggle
+                            data-password-target="account-current-password"
+                          >
+                            <span class="sr-only">Toggle password visibility</span>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--show"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12Z"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="3.2"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                              ></circle>
+                            </svg>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--hide"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3 3L21 21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M10.6 6.1A8.7 8.7 0 0 1 12 6c6.5 0 10.5 6 10.5 6a18.2 18.2 0 0 1-3 3.7"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M6.5 6.9C3.7 8.8 1.5 12 1.5 12s4 6.5 10.5 6.5a10 10 0 0 0 3-.4"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M14.3 14.3A3.2 3.2 0 0 1 9.8 9.8"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="account-new-password">New Password</label>
+                        <div class="password-field">
+                          <input
+                            id="account-new-password"
+                            type="password"
+                            name="newPassword"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                          />
+                          <button
+                            class="password-toggle"
+                            type="button"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            data-password-toggle
+                            data-password-target="account-new-password"
+                          >
+                            <span class="sr-only">Toggle password visibility</span>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--show"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12Z"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="3.2"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                              ></circle>
+                            </svg>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--hide"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3 3L21 21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M10.6 6.1A8.7 8.7 0 0 1 12 6c6.5 0 10.5 6 10.5 6a18.2 18.2 0 0 1-3 3.7"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M6.5 6.9C3.7 8.8 1.5 12 1.5 12s4 6.5 10.5 6.5a10 10 0 0 0 3-.4"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M14.3 14.3A3.2 3.2 0 0 1 9.8 9.8"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="account-confirm-password">Confirm New Password</label>
+                        <div class="password-field">
+                          <input
+                            id="account-confirm-password"
+                            type="password"
+                            name="confirmPassword"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                          />
+                          <button
+                            class="password-toggle"
+                            type="button"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            data-password-toggle
+                            data-password-target="account-confirm-password"
+                          >
+                            <span class="sr-only">Toggle password visibility</span>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--show"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12Z"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="3.2"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                              ></circle>
+                            </svg>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--hide"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3 3L21 21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M10.6 6.1A8.7 8.7 0 0 1 12 6c6.5 0 10.5 6 10.5 6a18.2 18.2 0 0 1-3 3.7"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M6.5 6.9C3.7 8.8 1.5 12 1.5 12s4 6.5 10.5 6.5a10 10 0 0 0 3-.4"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M14.3 14.3A3.2 3.2 0 0 1 9.8 9.8"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="field field--full">
+                        <label for="account-password-code">Verification Code</label>
+                        <input
+                          id="account-password-code"
+                          type="text"
+                          name="verificationCode"
+                          inputmode="numeric"
+                          maxlength="6"
+                          placeholder="Enter the 6-digit code"
+                        />
+                        <p class="field__hint">
+                          We will send the verification code to your current
+                          admin email before the password is updated.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="admin-form-actions admin-verify-actions">
+                      <button
+                        class="button button--ghost"
+                        type="button"
+                        data-request-password-change
+                      >
+                        Send Verification Email
+                      </button>
+                      <button class="button button--solid" type="submit">
+                        Verify and Change Password
+                      </button>
+                    </div>
+                    <a
+                      class="admin-preview-link"
+                      href="#"
+                      target="_blank"
+                      rel="noreferrer"
+                      data-password-preview
+                      hidden
+                    >
+                      Open verification email preview
+                    </a>
+                    <p class="admin-note" data-password-note></p>
+                  </form>
+                </article>
+
+                <article class="admin-account-card">
+                  <p class="section-tag">Change Email</p>
+                  <h3>Move verification and security notices to a new inbox.</h3>
+                  <form data-email-request-form>
+                    <div class="admin-form-grid">
+                      <div class="field">
+                        <label for="account-email-address">Current Admin Email</label>
+                        <input
+                          id="account-email-address"
+                          type="email"
+                          name="currentEmail"
+                          value="davidadebiodun4169@gmail.com"
+                          readonly
+                        />
+                      </div>
+                      <div class="field">
+                        <label for="account-new-email">New Admin Email</label>
+                        <input
+                          id="account-new-email"
+                          type="email"
+                          name="newEmail"
+                          autocomplete="email"
+                          required
+                        />
+                      </div>
+
+                      <div class="field field--full">
+                        <label for="account-email-password">Current Password</label>
+                        <div class="password-field">
+                          <input
+                            id="account-email-password"
+                            type="password"
+                            name="currentPassword"
+                            autocomplete="current-password"
+                            required
+                          />
+                          <button
+                            class="password-toggle"
+                            type="button"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            data-password-toggle
+                            data-password-target="account-email-password"
+                          >
+                            <span class="sr-only">Toggle password visibility</span>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--show"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12Z"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="3.2"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                              ></circle>
+                            </svg>
+                            <svg
+                              class="password-toggle__icon password-toggle__icon--hide"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3 3L21 21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M10.6 6.1A8.7 8.7 0 0 1 12 6c6.5 0 10.5 6 10.5 6a18.2 18.2 0 0 1-3 3.7"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M6.5 6.9C3.7 8.8 1.5 12 1.5 12s4 6.5 10.5 6.5a10 10 0 0 0 3-.4"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                              <path
+                                d="M14.3 14.3A3.2 3.2 0 0 1 9.8 9.8"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="field field--full">
+                        <label for="account-email-code">Verification Code</label>
+                        <input
+                          id="account-email-code"
+                          type="text"
+                          name="verificationCode"
+                          inputmode="numeric"
+                          maxlength="6"
+                          placeholder="Enter the 6-digit code"
+                        />
+                        <p class="field__hint">
+                          We will send the code to your current admin email to
+                          approve the address change.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="admin-form-actions admin-verify-actions">
+                      <button
+                        class="button button--ghost"
+                        type="button"
+                        data-request-email-change
+                      >
+                        Send Verification Email
+                      </button>
+                      <button class="button button--solid" type="submit">
+                        Verify and Change Email
+                      </button>
+                    </div>
+                    <a
+                      class="admin-preview-link"
+                      href="#"
+                      target="_blank"
+                      rel="noreferrer"
+                      data-email-preview
+                      hidden
+                    >
+                      Open verification email preview
+                    </a>
+                    <p class="admin-note" data-email-note></p>
+                  </form>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div data-site-footer></div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/project-store.js"></script>
+    <script src="assets/script.js"></script>
+    <script src="assets/admin.js"></script>
+    <script src="assets/admin-account.js"></script>
+  </body>
+</html>

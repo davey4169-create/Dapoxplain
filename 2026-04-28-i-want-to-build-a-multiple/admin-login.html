@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Dapoxplain Housing Services</title>
+    <meta
+      name="description"
+      content="Secure admin login for the Dapoxplain Housing Services dashboard."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div data-site-header></div>
+
+    <main>
+      <section class="subhero">
+        <div class="container subhero__shell">
+          <div>
+            <p class="section-tag">Admin Access</p>
+            <h1>Sign in to manage website projects.</h1>
+            <p class="hero-copy">
+              Use your admin username and password to open the project
+              dashboard, upload images, and update the live portfolio data.
+            </p>
+          </div>
+          <aside class="page-photo-card">
+            <img class="page-photo-card__image" src="assets/site-images/client-agreement-01.jpg" alt="Admin login illustration" />
+            <div class="page-photo-card__overlay"></div>
+            <div class="page-photo-card__content">
+              <p class="section-tag section-tag--light">Secure Area</p>
+              <h2>Your changes will update the database-backed site.</h2>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container subgrid-2">
+          <div class="form-card">
+            <p class="section-tag">Login</p>
+            <h2>Enter your admin credentials.</h2>
+            <form data-admin-login-form>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="login-username">Username</label>
+                  <input id="login-username" type="text" name="username" autocomplete="username" required />
+                </div>
+                <div class="field field--full">
+                  <label for="login-password">Password</label>
+                  <div class="password-field">
+                    <input
+                      id="login-password"
+                      type="password"
+                      name="password"
+                      autocomplete="current-password"
+                      required
+                    />
+                    <button
+                      class="password-toggle"
+                      type="button"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                      data-password-toggle
+                    >
+                      <span class="sr-only">Toggle password visibility</span>
+                      <svg
+                        class="password-toggle__icon password-toggle__icon--show"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12Z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="3.2"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                        ></circle>
+                      </svg>
+                      <svg
+                        class="password-toggle__icon password-toggle__icon--hide"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 3L21 21"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                        <path
+                          d="M10.6 6.1A8.7 8.7 0 0 1 12 6c6.5 0 10.5 6 10.5 6a18.2 18.2 0 0 1-3 3.7"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                        <path
+                          d="M6.5 6.9C3.7 8.8 1.5 12 1.5 12s4 6.5 10.5 6.5a10 10 0 0 0 3-.4"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                        <path
+                          d="M14.3 14.3A3.2 3.2 0 0 1 9.8 9.8"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button class="button button--solid" type="submit">Sign In</button>
+              <p class="form-note" data-login-note></p>
+            </form>
+          </div>
+          <div class="info-card">
+            <p class="section-tag">What You Can Do</p>
+            <h2>Admin tools included in this build.</h2>
+            <ul class="amenity-list">
+              <li>Create, edit, and delete project listings</li>
+              <li>Upload project images directly from the dashboard</li>
+              <li>Manage content in a shared database instead of one browser</li>
+              <li>Update the public portfolio pages instantly</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-site-footer></div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/project-store.js"></script>
+    <script src="assets/script.js"></script>
+    <script src="assets/admin-login.js"></script>
+  </body>
+</html>

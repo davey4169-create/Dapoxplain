@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Detail | Dapoxplain Housing Services</title>
+    <meta
+      name="description"
+      content="View project details, amenities, unit options, and pricing from Dapoxplain Housing Services."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body data-page="projects">
+    <div data-site-header></div>
+
+    <main>
+      <section class="subhero">
+        <div class="container subhero__shell" data-project-hero></div>
+      </section>
+
+      <section class="section">
+        <div class="container project-detail-grid" data-project-overview></div>
+      </section>
+
+      <section class="section section--compact">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-tag">Why This Project Works</p>
+              <h2>Feature highlights and value drivers.</h2>
+            </div>
+          </div>
+          <div class="highlights-grid" data-project-highlights></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-tag">Unit Schedule</p>
+              <h2>Available formats and pricing.</h2>
+            </div>
+          </div>
+          <div class="info-card" data-project-units></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container subgrid-2">
+          <div class="form-card">
+            <p class="section-tag">Interested?</p>
+            <h2>Schedule a visit.</h2>
+            <form data-demo-form>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="project-first-name">First Name</label>
+                  <input id="project-first-name" type="text" name="first_name" />
+                </div>
+                <div class="field">
+                  <label for="project-last-name">Last Name</label>
+                  <input id="project-last-name" type="text" name="last_name" />
+                </div>
+                <div class="field">
+                  <label for="project-phone">Phone</label>
+                  <input id="project-phone" type="tel" name="phone" />
+                </div>
+                <div class="field">
+                  <label for="project-email">Email</label>
+                  <input id="project-email" type="email" name="email" />
+                </div>
+                <div class="field field--full">
+                  <label for="project-message">Message</label>
+                  <textarea id="project-message" name="message"></textarea>
+                </div>
+              </div>
+              <button class="button button--solid" type="submit">Submit Enquiry</button>
+              <p class="form-note" data-form-note></p>
+            </form>
+          </div>
+          <div class="info-card">
+            <p class="section-tag">Buying Support</p>
+            <h2>Clear next steps for serious buyers.</h2>
+            <ul class="amenity-list">
+              <li>Inspection scheduling during business hours</li>
+              <li>Guidance on unit comparison and payment options</li>
+              <li>Support for local and diaspora buyers</li>
+              <li>Fast WhatsApp follow-up for project enquiries</li>
+            </ul>
+            <a class="button button--ghost" href="contact.html">Contact the Team</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--compact">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-tag">More Projects</p>
+              <h2>Keep exploring the portfolio.</h2>
+            </div>
+          </div>
+          <div class="projects-grid" data-related-projects></div>
+        </div>
+      </section>
+    </main>
+
+    <div data-site-footer></div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/project-store.js"></script>
+    <script src="assets/script.js"></script>
+  </body>
+</html>
